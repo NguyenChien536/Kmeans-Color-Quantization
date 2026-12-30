@@ -96,8 +96,6 @@ python src/main.py
 ├── assets/
 │   ├── architecture.svg
 │   └── image.jpg
-├── docs/
-│   └── (project documentation and diagrams)
 ├── src/
 │   ├── main.py
 │   ├── gui.py
