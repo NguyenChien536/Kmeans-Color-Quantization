@@ -1,47 +1,127 @@
-<div align="center">
-  <h1><strong>Color Quantization using K-means Clustering</strong></h1>
-  <p><strong>This project implements color quantization using the K-means clustering algorithm, a popular unsupervised machine learning technique.K-means clustering efficiently partitions all the pixels of an image into K clusters based on their color values, utilizing the centroid of each cluster as the representative color for all pixels within that cluster, thereby enabling users to reduce the number of colors in the image while maintaining visual quality. The application provides an intuitive GUI for users to browse an image, specify the number of colors for quantization, and save the quantized image.</strong></p> 
+# K-means Color Quantization
 
-![Screenshot (354)](https://github.com/Roodaki/Kmeans-Color-Quantization/assets/89901590/3bce0467-f3c7-4321-8b01-55d1acd9240d)
-![Screenshot (355)](https://github.com/Roodaki/Kmeans-Color-Quantization/assets/89901590/edfbd4ac-6049-478b-a788-e2676ee1211c)
-![Screenshot (357)](https://github.com/Roodaki/Kmeans-Color-Quantization/assets/89901590/f51792fc-a43a-4d0d-aaf8-c132d6812682)
-![Screenshot (363)](https://github.com/Roodaki/Kmeans-Color-Quantization/assets/89901590/393d2a48-a1b2-4858-b7e1-6b387be2d45e)
-  
-</div>
+<p align="center">
+  <strong>A small desktop application that reduces an image's color palette using K-means clustering.</strong><br>
+  Load an image, choose the number of representative colors, preview the result and save the quantized image.
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-Vectorized%20Math-013243?style=flat-square&logo=numpy">
+  <img alt="Pillow" src="https://img.shields.io/badge/Pillow-Image%20Processing-6D8B74?style=flat-square">
+  <img alt="Tkinter" src="https://img.shields.io/badge/Tkinter-Desktop%20GUI-4B6EAF?style=flat-square">
+</p>
+
+## What it does
+
+Color quantization replaces the original colors of an image with a smaller set of representative colors. This project treats each RGB pixel as a point in a three-dimensional color space and uses K-means to group similar pixels.
+
+## Visual pipeline
+
+![K-means color quantization pipeline](assets/architecture.svg)
+
+The repository includes a sample image at `assets/image.jpg`, which can be opened in the desktop application:
+
+<p align="center">
+  <img src="assets/image.jpg" alt="Sample image asset included in the repository" width="68%">
+</p>
+
+*The image above is the input asset shipped with the repository, not a generated before/after result.*
 
 ## Features
-1. **Optimized Image Representation**: K-means clustering efficiently partitions the color space, resulting in an optimized representation of the image with the specified number of colors while preserving its visual quality.
-2. **Fast and Scalable**: The K-means clustering algorithm is implemented with vectorization and optimization techniques, ensuring fast execution even for large images and high-dimensional color spaces.
-3. **Convergence and Accuracy**: The algorithm converges when the centroids of the clusters stabilize, ensuring that the quantized image accurately represents the original image with the specified number of colors.
-4. **Reproducibility**: The random initialization of centroids is seeded for reproducibility, allowing users to obtain consistent results across multiple runs.
-5. **Modular and Extensible**: The K-means clustering functionality is encapsulated in a separate module, making it easy to integrate into other projects and extend with additional features or optimizations.
-6. **Well-documented Code**: The implementation of the K-means clustering algorithm is accompanied by detailed comments and documentation, making it easy for developers to understand and modify as needed.
 
-## Project Structure
-The project follows a specific structure to organize its files and directories:
+- Browse and load an image through a Tkinter desktop interface.
+- Convert the image into RGB pixel data using Pillow and NumPy.
+- Choose the target number of color clusters.
+- Assign each pixel to its nearest centroid.
+- Update cluster centroids iteratively until convergence or the iteration limit.
+- Preview the original and quantized image in the GUI.
+- Save the quantized result as an image file.
+- Use a fixed random seed for repeatable centroid initialization.
+
+## How K-means is used
+
+For every pixel (x_i), the algorithm assigns it to the nearest centroid:
+
+```text
+label(x_i) = argmin_j distance(x_i, centroid_j)
 ```
+
+Each centroid is then updated to the mean RGB value of the pixels assigned to its cluster. The process repeats until the centroid movement falls below the configured tolerance or the maximum number of iterations is reached.
+
+The implementation is in `src/kmeans_clustering.py`. It uses NumPy broadcasting for pixel-to-centroid distance calculations.
+
+## Tech stack
+
+| Library / Tool | Responsibility |
+|---|---|
+| Python | Application logic |
+| NumPy | RGB arrays, vectorized distance calculation and centroid updates |
+| Pillow | Image loading, RGB conversion, preview image creation and saving |
+| Tkinter | Native desktop GUI |
+
+## Getting started
+
+### Prerequisites
+
+- Python 3
+- NumPy
+- Pillow
+- Tkinter (normally included with standard Python distributions; Linux users may need the OS package)
+
+### Install dependencies
+
+```bash
+python -m pip install numpy pillow
+```
+
+### Run
+
+From the repository root:
+
+```bash
+python src/main.py
+```
+
+1. Click **Browse Image** and select an image.
+2. Enter the number of colors/clusters.
+3. Click **Quantize Image**.
+4. Review the quantized preview.
+5. Click **Save Quantized Image** to export the result.
+
+## Repository structure
+
+```text
+.
+├── assets/
+│   ├── architecture.svg
+│   └── image.jpg
+├── docs/
+│   └── (project documentation and diagrams)
 ├── src/
 │   ├── main.py
 │   ├── gui.py
 │   ├── image_processor.py
 │   └── kmeans_clustering.py
-├── assets/
-│   └── image.jpg
-├── .gitignore
 └── README.md
 ```
-- `src/`: This directory contains all the source code files of the project.
-  - `main.py`: The main script to run the application. It orchestrates the initialization of the GUI and image processing modules, allowing users to interact with the application.
-  - `gui.py`: Module for the graphical user interface. It handles user interactions, such as loading images, setting the number of colors for quantization, and displaying the original and quantized images.
-  - `image_processor.py`: Module for loading, processing, and saving images. It provides functions to read image files, manipulate pixel data, and save processed images. Additionally, it handles the conversion between different image formats and ensures compatibility with the GUI module.
-  - `kmeans_clustering.py`: Module for the implementation of the K-means clustering algorithm. It contains the logic for performing color quantization using K-means clustering, where pixels are grouped into clusters based on their color similarity. The module offers functions to initialize centroids, assign pixels to clusters, and update centroids iteratively until convergence, resulting in quantized image data.
-- `assets/`: This directory contains input and output images used by the application.
-  - `image.jpg`: Sample image for color quantization. Users can load this image into the application to test the color quantization algorithm.
-- `.gitignore`: File to specify files and directories to be ignored by version control. It ensures that sensitive or unnecessary files, such as temporary files or compiled binaries, are not tracked by Git.
-- `README.md`: Markdown file containing project information and instructions. It serves as the primary documentation for the project, providing an overview of its structure, functionality, and usage guidelines.
 
-## Requirements
-- Python (version 3.0 or higher)
-- NumPy
-- Pillow (Python Imaging Library)
-- Tkinter (for GUI)
+## Implementation notes
+
+- The default cluster count is 8, with a maximum of 100 iterations and a convergence tolerance of (10^{-4}).
+- Centroids are initialized by sampling existing pixels without replacement.
+- A fixed NumPy random seed is used for repeatability.
+- The current implementation is intended as a learning/demo project. Very large images may require substantial memory because the distance matrix is calculated for all pixels and centroids at once.
+- Empty clusters and invalid cluster counts should be considered when extending the implementation.
+
+## Possible extensions
+
+- Add input validation for cluster counts and unsupported image files.
+- Handle empty clusters explicitly.
+- Compare K-means with median cut or octree quantization.
+- Add a before/after side-by-side comparison and palette preview.
+- Benchmark runtime and visual quality across different image sizes and cluster counts.
+
+## Author
+
+**Nguyen Dinh Chien** · [GitHub](https://github.com/NguyenChien536)
